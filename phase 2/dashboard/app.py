@@ -965,6 +965,10 @@ navigation = st.navigation(
                 render_phase2_analysis,
                 title="Phase II Analysis",
             ),
+            st.Page(
+                str(Path(__file__).resolve().parent / "full_run_page.py"),
+                title="Phase II Full Run",
+            ),
         ],
     }
 )

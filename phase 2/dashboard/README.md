@@ -16,3 +16,8 @@ python -m streamlit run "phase 2/dashboard/app.py"
 
 The Phase II data currently covers Problems 62 and 89 only. Its plots are
 exploratory case studies, not full-dataset or causal explanations.
+
+The **Phase II Full Run** page (`full_run_page.py`) shows the outputs of
+`scripts/extract_full.py` and `scripts/analyze_full.py` (logit lens, centred
+distances, probe AUROC, comment attribution and attention, token view). Until
+those scripts have been run, it shows the commands to run them.

@@ -44,6 +44,13 @@ These documents describe the contributions of Generative AI, human decisions, va
   (135 of 178 correct-code problems overall)
 - Two buggy prediction flips: Problems 62 and 89
 
+## Phase II (AI-aided pair)
+
+- Findings and status: `phase 2/docs/phase2_findings.md`
+- AI interaction record: `phase 2/ai-interactions/phase2_interactions.md`
+- Pilot data and notebooks: `phase 2/data/`, `phase 2/AI_VIS_Phase2_Analysis.ipynb`, `phase 2/AI_VIS_Phase2_Visualizations.ipynb`
+- Full run (GPU): `python "phase 2/scripts/extract_full.py"` then `python "phase 2/scripts/analyze_full.py"`; outputs in `phase 2/data/full/`, `phase 2/results/`, `phase 2/figures/`. Needs `requirements-ml.txt`.
+
 ## Run Dashboard
 
 Create a virtual environment and install the dashboard dependencies (Windows PowerShell):

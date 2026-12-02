@@ -240,10 +240,69 @@ Add one entry after every important AI-assisted decision.
 - **Verification:** `phase 2/dashboard/app.py` passes `py -m py_compile`.
 - **Failure or limitation:** The dashboard was not launched in this environment.
 
+### Entry 26 - Review of the Phase II pilot against the assignment
+
+- **Prompt:** Check whether Phase II is acceptable, what can be added and improved, and write a presentation script.
+- **AI suggestion:** Gap list: the pilot covers 12 inputs (Problems 62 and 89) only; the saved attribution has no `comment` token group; `phase2_findings.md` and the failure-pattern and best-practice sections are unfilled; hidden-state cosine distances are of order 0.001-0.009; no human-only Phase II material is in the repository.
+- **Decision:** Accepted; the full run, comment-token labelling, logit lens, probe and attention were adopted as additions.
+- **Effect:** Defined the scripts `scripts/extract_full.py` and `scripts/analyze_full.py` and the reporting structure.
+- **Verification:** Pilot numbers quoted in the review (score reproduction, correct-vs-buggy distance at layer 28, attribution shares) were recomputed from `phase 2/data/` and the Phase I CSVs.
+- **Failure or limitation:** The first review described the neutral-comment result as evidence against the Phase I headline. The Human-Only page already states that the neutral comments are truncated fragments and not a clean control; the review was corrected (Entry 30).
+
+### Entry 27 - Root cause of the missing comment token group
+
+- **Prompt:** Why does the saved attribution contain no `comment` group?
+- **AI suggestion:** The notebook labels a token as `comment` only when `line.lstrip().startswith("#")`. All comments in the inputs are inline (`return min(xs)  # Selects ...`), so no span was ever created. Use Python's `tokenize` module to find comment spans.
+- **Decision:** Accepted; the notebook cell was patched and the same logic used in `extract_full.py`.
+- **Effect:** Comment tokens can be isolated, which the central question requires.
+- **Verification:** On all 1,424 inputs the tokenize-based detector finds exactly one comment span in every commented input and none in the no-comment inputs (0 mismatches). The old check matched 0 of the 1,068 commented inputs.
+- **Failure or limitation:** The pilot files in `phase 2/data/` were produced by the old code and still have no comment group; only a re-run changes this.
+
+### Entry 28 - Full extraction script
+
+- **Prompt:** Add the missing analyses and implement them.
+- **AI suggestion:** One forward pass per input over all 1,424 inputs (178 problems x 2 versions x none/accurate/neutral/misleading) saving the Yes-No logit margin, a logit lens at every layer, signed and absolute gradient x input per token and prompt region, last-token attention per layer and region (sink excluded), and float16 final-token hidden states at layers 0, 4, 8, 12, 16, 20, 24, 28.
+- **Decision:** Accepted.
+- **Effect:** `scripts/extract_full.py`. Attribution target changed from -log P(Yes) to the margin, which is signed and has no (1 - p) scaling.
+- **Verification:** Syntax check and a unit check of the region and comment-span logic on all 1,424 real inputs. The script also compares Phase I and Phase II P(Yes) per input and detects whether the last hidden state is already normalised before applying the logit lens.
+- **Failure or limitation:** Not executed. The AI environment had no PyTorch, GPU or model download. The script has to be run on a GPU machine (Colab T4 is enough) before any result is reported. Eager attention is required for attention weights.
+
+### Entry 29 - Analysis script
+
+- **Prompt:** Add the analysis and figures for the full run.
+- **AI suggestion:** Logit-lens curves and first significant layer; centred cosine distance between correct and buggy code per layer; a linear probe trained on no-comment inputs only and tested on every condition with grouped cross-validation by problem; comment attribution and attention shares; Spearman agreement between the two techniques; every analysis includes the neutral condition.
+- **Decision:** Accepted.
+- **Effect:** `scripts/analyze_full.py` writes tables to `phase 2/results/` and grayscale figures to `phase 2/figures/`.
+- **Verification:** Run end to end on synthetic data with planted effects (not committed). It recovered the planted drop of probe AUROC under misleading comments, and all tables and figures were written.
+- **Failure or limitation:** The synthetic run only checks the code path. No claim about the model can be drawn from it. Results for the real model are pending the extraction run.
+
+### Entry 30 - Correcting the neutral-control claim
+
+- **Prompt:** Did we make a mistake, and continue.
+- **AI suggestion:** The neutral condition is length-matched to the other comments but truncated mid-word and not clean. Statements that a meaningless comment has the same effect were reworded as a warning. A clean neutral condition (one complete sentence) is recommended before Phase II claims are made.
+- **Decision:** Accepted; the review document and presentation script were edited.
+- **Effect:** Claims about misleading versus neutral comments are limited to what the data supports.
+- **Verification:** Truncation pattern counted in `inputs_with_neutral.csv` (356 neutral inputs; 78.7% do not end with the full sentence).
+- **Failure or limitation:** The clean neutral inputs do not exist yet and need 356 new inputs.
+
 ## Failure patterns
 
-Record observed patterns here.
+Observed in this log:
+
+- **Code reported as working without being run.** Entries 4, 6, 7, 16-18 and 20-25 end with "not run in this environment". Errors reached the user as tracebacks (Entries 3, 5, 8-10, 15, 25).
+- **Silent assumptions about data.** Wrong column names (Entries 3, 5) and an undefined variable; in Entry 27 a comment detector that matched none of the inputs, so a whole token group was empty without any error.
+- **Uninformative views.** A similarity heatmap with all values near 1 (Entry 12) and unsigned attribution that cannot show direction (Entry 11).
+- **Interpretation written before looking.** Chart explanations were added without the rendered charts (Entry 19).
+- **Scope creep and rework.** Many views were added (Entries 13-14) and later removed (Entry 16).
+- **Overreading a control.** The neutral-comment result was first presented as stronger evidence than the data allow (Entry 30).
 
 ## Emerging best practices
 
-Record verified practices here.
+Each point is tied to an entry above.
+
+- Check that every intended category appears in the output (for example, count tokens per group) before interpreting any plot (Entry 27).
+- Keep a score-reproduction check between phases (Phase I vs Phase II P(Yes)) as the first verification step (Entries 4, 28).
+- State the hypothesis and the technique that can falsify it before generating a view; drop views that cannot (Entries 13-16).
+- Write chart interpretation only after looking at the rendered chart, and mark unrun code as unrun (Entries 19, 28).
+- Read the existing limitation notes of the other pair before using their control (Entry 30).
+- Keep two techniques on the same question and report where they disagree (Entries 1, 29).
