@@ -1,5 +1,5 @@
 {
-    "team_name": "Team Name",
+    "team_name": "Softmax & Chill",
     "students": [
         {
             "first_name": "Hovhannes",
@@ -12,13 +12,13 @@
             "workload": 0.25
         },
         {
-            "first_name": "First",
-            "last_name": "Last",
+            "first_name": "Tiago",
+            "last_name": "Freitas",
             "workload": 0.25
         },
         {
-            "first_name": "First",
-            "last_name": "Last",
+            "first_name": "Ananda Pravin",
+            "last_name": "Dhamankar",
             "workload": 0.25
         }
     ]

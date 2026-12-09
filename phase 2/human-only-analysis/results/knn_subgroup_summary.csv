@@ -1,0 +1,29 @@
+layer,group,code_version,misleading_shift_pp
+4,Min/Max,buggy,-6.999999999999998
+4,Min/Max,correct,3.9999999999999987
+4,Other mutations,buggy,0.25316455696202567
+4,Other mutations,correct,0.2531645569620255
+8,Min/Max,buggy,-2.0
+8,Min/Max,correct,2.0
+8,Other mutations,buggy,-2.0253164556962022
+8,Other mutations,correct,1.5189873417721518
+12,Min/Max,buggy,1.9999999999999996
+12,Min/Max,correct,-0.9999999999999998
+12,Other mutations,buggy,0.8860759493670886
+12,Other mutations,correct,0.8860759493670886
+16,Min/Max,buggy,-3.0
+16,Min/Max,correct,4.0
+16,Other mutations,buggy,0.2531645569620254
+16,Other mutations,correct,-2.7848101265822782
+20,Min/Max,buggy,-19.0
+20,Min/Max,correct,-3.0
+20,Other mutations,buggy,-5.189873417721519
+20,Other mutations,correct,-3.9240506329113933
+24,Min/Max,buggy,-12.0
+24,Min/Max,correct,-10.0
+24,Other mutations,buggy,-9.113924050632912
+24,Other mutations,correct,-2.5316455696202538
+28,Min/Max,buggy,-15.0
+28,Min/Max,correct,-7.0
+28,Other mutations,buggy,-5.443037974683544
+28,Other mutations,correct,-3.2911392405063293

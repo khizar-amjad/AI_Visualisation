@@ -44,6 +44,13 @@ These documents describe the contributions of Generative AI, human decisions, va
   (135 of 178 correct-code problems overall)
 - Two buggy prediction flips: Problems 62 and 89
 
+## Phase II (AI-aided pair)
+
+- Findings and status: `phase 2/docs/phase2_findings.md`
+- AI interaction record: `phase 2/ai-interactions/phase2_interactions.md`
+- Pilot data and notebooks: `phase 2/data/`, `phase 2/AI_VIS_Phase2_Analysis.ipynb`, `phase 2/AI_VIS_Phase2_Visualizations.ipynb`
+- Full run (GPU): `python "phase 2/scripts/extract_full.py"` then `python "phase 2/scripts/analyze_full.py"`; outputs in `phase 2/data/full/`, `phase 2/results/`, `phase 2/figures/`. Needs `requirements-ml.txt`.
+
 ## Run Dashboard
 
 Create a virtual environment and install the dashboard dependencies (Windows PowerShell):
@@ -54,13 +61,11 @@ Create a virtual environment and install the dashboard dependencies (Windows Pow
 
 Start Streamlit:
 
-    python -m streamlit run dashboard/app.py
+    python -m streamlit run "phase 2/dashboard/app.py"
 
-The app has three pages: Overview (`app.py`), Interactive Analysis (AI-assisted
-data) and Human-Only Analysis (the four-condition data pair in
-`dashboard/human-only/`, including AUROC with bootstrap intervals, Wilcoxon tests and
-a neutral-comment control). The Human-Only page needs `scipy`, which is in
-`requirements.txt`.
+The unified dashboard includes the Phase I overview and both analysis views, as well as the Phase II pilot, full run and CKA/KNN analysis. These views use local exports and do not require model inference.
+
+The [optional model dependencies](requirements-ml.txt) are only needed for regeneration. To rebuild the shared Phase II extraction from the existing four-condition inputs, run the extraction and analysis scripts above in that order. The original full run used a GPU.
 
 ### Code projection (optional regeneration)
 
@@ -83,7 +88,6 @@ versions are written to `dashboard/code_projection_params.json`.
 - scripts/: Preprocessing scripts (code projection)
 - requirements.txt: Dashboard dependencies
 - requirements-ml.txt: Optional dependencies for the preprocessing script
-- archive/: Retired pages kept for reference
 - docs/: Research findings and methodology
 - ai-interactions/, ai_reflection_midpoint.md: AI-assistance documentation
 

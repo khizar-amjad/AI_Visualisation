@@ -6,3 +6,5 @@
 torch
 transformers
 umap-learn
+
+scikit-learn>=1.4
