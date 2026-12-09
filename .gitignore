@@ -31,3 +31,9 @@ checkpoints/
 # Temporary files
 *.log
 *.tmp
+
+# Local notebook reruns and macOS Finder metadata
+/reproduced/
+/phase 2/human-only-analysis/reproduced/
+/phase 2/human-only-analysis/phase2_complementary_reproduced.zip
+.DS_Store

@@ -969,6 +969,10 @@ navigation = st.navigation(
                 str(Path(__file__).resolve().parent / "full_run_page.py"),
                 title="Phase II Full Run",
             ),
+            st.Page(
+                str(Path(__file__).resolve().parent / "human_only_analysis_page.py"),
+                title="Phase II Human-Only Analysis — CKA & KNN",
+            ),
         ],
     }
 )
